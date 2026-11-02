@@ -1,9 +1,14 @@
 # Changelog
 
+## 1.1.3 — 2026-11-02
+
+- Fixed formatting of Jira `{code}` blocks when the closing macro appears on the same line as the code content.
+- Fixed preview rendering that caused text preceding an inline closing `{code}` macro to be lost.
+
 ## 1.1.2 — 2026-10-27
 
 - Regression in 1.1.1 fixed: the extension activates when a `.jira` file is opened again, so the formatter is available without opening the preview first.
-- A link or an attachment whose name holds paired square brackets (`[^ФТ_ред1 [0od1gH].pdf]`) is no longer cut at the first `]` in the preview, the formatter and the editor highlighting. An attachment name is shown as is, without italic or other inline markup.
+- A link or an attachment whose name holds paired square brackets (`[^Some name [0od1gH].pdf]`) is no longer cut at the first `]` in the preview, the formatter and the editor highlighting. An attachment name is shown as is, without italic or other inline markup.
 
 ## 1.1.1 — 2026-10-26
 

@@ -4,6 +4,14 @@ A local preview and formatter for **Jira wiki markup** (`.jira`) files — like 
 
 > This extension was created and is maintained with the help of AI tools.
 
+## Installation
+
+```bash
+code --install-extension jira-preview.vsix
+```
+
+Or in VS Code: **Extensions** panel → `...` menu → **Install from VSIX…**. After installing, reload the window (**Developer: Reload Window**).
+
 ## Features
 
 - Preview via `Ctrl+Shift+V` / `Cmd+Shift+V` (in the current editor group) and `Ctrl+K V` / `Cmd+K V` (to the side), plus a button in the editor title bar: click opens in the current group, `Alt`+click opens to the side.

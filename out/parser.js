@@ -384,7 +384,7 @@ function parseMarkup(sourceUri, sourceText, webview) {
                 });
                 codeTagFlag = true;
             } else {
-                tag = '</code></pre></div>';
+                tag = `${tag.slice(0, code_match.index).replace(/</gi, '&lt;')}</code></pre></div>`;
                 if (listFlag) {
                     tag = `${tag}</li>`;
                 }

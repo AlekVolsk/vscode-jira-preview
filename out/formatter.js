@@ -236,9 +236,44 @@ function repairFences(lines) {
         }
     }
 
+        /** @type {string[]} */
+    const separated = [];
+    let openVerbatim = null;
+
+    for (const line of cleaned) {
+        const trimmed = line.trim();
+
+        if (openVerbatim !== null) {
+            const closing = trimmed.match(new RegExp(`\\{${openVerbatim}\\}$`));
+
+            if (closing !== null) {
+                const index = line.lastIndexOf(closing[0]);
+                const prefix = line.slice(0, index);
+
+                if (prefix.trim() !== '') {
+                    separated.push(prefix);
+                }
+
+                separated.push(closing[0]);
+                openVerbatim = null;
+                continue;
+            }
+
+            separated.push(line);
+            continue;
+        }
+
+        separated.push(line);
+
+        const fence = fenceParts(trimmed);
+        if (fence !== null && VERBATIM_MACROS.has(fence.macro)) {
+            openVerbatim = fence.macro;
+        }
+    }
+
     /** @type {FencePosition[]} */
     const positions = [];
-    cleaned.forEach((line, index) => {
+    separated.forEach((line, index) => {
         const fence = fenceParts(line.trim());
         if (fence !== null) {
             positions.push({ line: index, macro: fence.macro, params: fence.params });
@@ -249,7 +284,7 @@ function repairFences(lines) {
     const out = [];
     /** @type {string[]} */
     const unclosed = [];
-    cleaned.forEach((line, index) => {
+    separated.forEach((line, index) => {
         if (dropped.has(index)) {
             return;
         }
