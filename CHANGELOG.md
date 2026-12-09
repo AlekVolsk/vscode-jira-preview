@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 — 2026-12-09
+
+- Replace document typography with a local CSS file using `jiraPreview.typographyStylesheet`, independently of the Contents navigation styles. Images remain on separate lines and cannot exceed the content width.
+- Zoom the document with Ctrl+mouse wheel and reset with Ctrl+0, without scaling Contents. Zoom belongs only to the open preview, survives source updates, and resets when the preview closes.
+
 ## 1.1.3 — 2026-11-02
 
 - Fixed formatting of Jira `{code}` blocks when the closing macro appears on the same line as the code content.

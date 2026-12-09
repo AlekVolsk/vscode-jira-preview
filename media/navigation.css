@@ -1,0 +1,65 @@
+.toc {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin: 0 0 1.4em;
+    padding: 0 12px;
+    max-height: 60vh;
+    overflow: auto;
+    border: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.4));
+    border-radius: 4px;
+    background: var(--vscode-editorWidget-background, var(--vscode-editor-background));
+}
+
+.toc[open] {
+    padding-bottom: 10px;
+}
+
+.toc > summary {
+    position: sticky;
+    top: 0;
+    padding: 8px 0;
+    cursor: pointer;
+    font-weight: 600;
+    user-select: none;
+    background: inherit;
+}
+
+.toc ul {
+    margin: 0.2em 0;
+    padding-left: 0.9em;
+    list-style: none;
+}
+
+.toc > .toc-tree > ul {
+    padding-left: 0;
+}
+
+.toc li {
+    margin: 0.1em 0;
+}
+
+.toc a {
+    text-decoration: none;
+}
+
+.toc a::before {
+    content: '\203A';
+    display: inline-block;
+    width: 0.9em;
+    opacity: 0.55;
+}
+
+.toc-section {
+    margin-top: 0.7em;
+    padding-top: 0.5em;
+    border-top: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+hr.toc-divider {
+    height: 0.2rem;
+    background: var(--vscode-panel-border, rgba(128, 128, 128, 0.5));
+}
+

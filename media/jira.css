@@ -1,18 +1,18 @@
-body {
-    font-family: var(--vscode-font-family, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
-    font-size: var(--vscode-editor-font-size, 14px);
+.jira-document {
+    font-family: var(--jira-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    font-size: var(--jira-font-size, 14px);
     color: var(--vscode-editor-foreground);
-    padding: 14px 30px 40px;
-    line-height: 1.5;
+    padding: 0;
+    line-height: var(--jira-line-height, 1.6);
     word-wrap: break-word;
 }
 
-div {
-    margin-top: 0.6em;
-    margin-bottom: 0.6em;
+.jira-document div {
+    margin-top: 0;
+    margin-bottom: 16px;
 }
 
-img {
+.jira-document img {
     max-width: 100%;
     height: auto;
     border: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
@@ -20,17 +20,17 @@ img {
     margin: 4px 0;
 }
 
-a {
+.jira-document a {
     color: var(--vscode-textLink-foreground);
     text-decoration: none;
 }
 
-a:hover {
+.jira-document a:hover {
     color: var(--vscode-textLink-activeForeground);
     text-decoration: underline;
 }
 
-a.attachment {
+.jira-document a.attachment {
     display: inline-block;
     padding: 2px 8px;
     margin: 2px 0;
@@ -39,63 +39,71 @@ a.attachment {
     background: var(--vscode-textBlockQuote-background, rgba(128, 128, 128, 0.1));
 }
 
-hr {
+.jira-document hr {
     border: 0;
-    height: 3px;
+    height: 2px;
     background: var(--vscode-panel-border, rgba(128, 128, 128, 0.4));
     margin: 1.2em 0;
 }
 
-h1, h2, h3, h4, h5, h6 {
+.jira-document h1,
+.jira-document h2,
+.jira-document h3,
+.jira-document h4,
+.jira-document h5,
+.jira-document h6 {
     color: var(--vscode-editor-foreground);
     line-height: 1.25;
-    margin: 1em 0 .6em;
+    margin: 24px 0 16px;
     font-weight: 600;
 }
 
-h1, h2, h3, h4 {
-    padding-bottom: .5em;
+.jira-document h1,
+.jira-document h2 {
+    padding-bottom: .3em;
     border-bottom: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.4));
 }
 
-blockquote {
+.jira-document blockquote {
     padding: 0.2em 0.9em;
     margin: 0.6em 0;
     border-left: 4px solid var(--vscode-textBlockQuote-border, var(--vscode-textLink-foreground));
     background: var(--vscode-textBlockQuote-background, rgba(128, 128, 128, 0.08));
 }
 
-blockquote p,
-blockquote > div {
+.jira-document blockquote p,
+.jira-document blockquote > div {
     margin: 0.2em 0;
 }
 
-table {
+.jira-document table {
     border-collapse: collapse;
     margin: 0.6em 0;
     max-width: 100%;
 }
 
-th, td {
-    border: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.45));
-    padding: 6px 10px;
+.jira-document th,
+.jira-document td {
+    border: 0;
+    border-bottom: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
+    padding: 5px 10px;
     text-align: left;
     vertical-align: top;
 }
 
-th {
-    background: var(--vscode-keybindingLabel-background, rgba(128, 128, 128, 0.18));
+.jira-document th {
+    border-bottom-color: var(--vscode-foreground);
     font-weight: 600;
 }
 
-code {
+.jira-document code {
     font-family: var(--vscode-editor-font-family, monospace);
     background: var(--vscode-textCodeBlock-background, rgba(128, 128, 128, 0.15));
     padding: 1px 4px;
     border-radius: 3px;
 }
 
-.code-block {
+.jira-document .code-block {
     display: block;
     margin: 0.8em 0;
     border: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.4));
@@ -103,7 +111,7 @@ code {
     overflow: auto;
 }
 
-.code-title {
+.jira-document .code-title {
     display: block;
     background: var(--vscode-editorGroupHeader-tabsBackground, rgba(128, 128, 128, 0.25));
     font-weight: bold;
@@ -111,41 +119,89 @@ code {
     border-bottom: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.4));
 }
 
-pre {
+.jira-document pre {
     margin: 0;
 }
 
-pre > code {
+.jira-document pre > code {
     display: block;
     background: var(--vscode-textCodeBlock-background, rgba(128, 128, 128, 0.12));
     white-space: pre-wrap;
     word-wrap: break-word;
-    padding: 8px 12px;
-    line-height: 1.5;
+    padding: 16px;
+    line-height: var(--jira-line-height, 1.6);
     border-radius: 0;
 }
 
-ul {
-    list-style-type: disc;
+.jira-document ul {
+    list-style: none;
+    padding-inline-start: 0;
+    margin-inline-start: 1ex;
 }
 
-ul.alternate {
-    list-style-type: square;
+.jira-document ul > li {
+    position: relative;
+    padding-inline-start: 2ex;
 }
 
-ol.initial {
-    list-style: decimal;
+.jira-document ul > li::before {
+    content: '\2022';
+    position: absolute;
+    inset-inline-start: 0;
 }
 
-ol.initial > li > ol {
-    list-style-type: lower-alpha;
+.jira-document li > ul {
+    margin-inline-start: 0;
+    margin-block-end: 0;
 }
 
-ol.initial > li > ol > li > ol {
-    list-style-type: lower-roman;
+.jira-document ul.alternate > li::before {
+    content: '\25AA';
 }
 
-.panel, .info, .note, .warning, .tip {
+.jira-document ol {
+    counter-reset: jira-item;
+    list-style: none;
+    padding-inline-start: 0;
+    margin-inline-start: 1ex;
+}
+
+.jira-document ol > li {
+    counter-increment: jira-item;
+    position: relative;
+    padding-inline-start: 4ch;
+}
+
+.jira-document ol > li::before {
+    content: counter(jira-item, decimal) '.';
+    position: absolute;
+    inset-inline-start: 0;
+    font-weight: 700;
+}
+
+.jira-document li > ol {
+    margin-inline-start: 0;
+    margin-block-end: 0;
+}
+
+.jira-document li {
+    margin-block-end: 2px;
+}
+
+.jira-document li > ul > li:last-child,
+.jira-document li > ol > li:last-child {
+    margin-block-end: 0;
+}
+
+.jira-document li:has(> ul, > ol) {
+    margin-block-end: 4px;
+}
+
+.jira-document .panel,
+.jira-document .info,
+.jira-document .note,
+.jira-document .warning,
+.jira-document .tip {
     display: block;
     margin: 0.8em 0;
     padding: 8px 12px;
@@ -155,80 +211,28 @@ ol.initial > li > ol > li > ol {
     background: var(--vscode-textBlockQuote-background, rgba(128, 128, 128, 0.08));
 }
 
-.info { border-left-color: #4a90d9; }
-.note { border-left-color: #b8a600; }
-.warning { border-left-color: #d04437; }
-.tip { border-left-color: #4caf50; }
+.jira-document .info { border-left-color: #4a90d9; }
 
-.panel-title, .info-title, .note-title, .warning-title, .tip-title,
-.info-title-iconless, .note-title-iconless, .warning-title-iconless, .tip-title-iconless {
+.jira-document .note { border-left-color: #b8a600; }
+
+.jira-document .warning { border-left-color: #d04437; }
+
+.jira-document .tip { border-left-color: #4caf50; }
+
+.jira-document .panel-title,
+.jira-document .info-title,
+.jira-document .note-title,
+.jira-document .warning-title,
+.jira-document .tip-title,
+.jira-document .info-title-iconless,
+.jira-document .note-title-iconless,
+.jira-document .warning-title-iconless,
+.jira-document .tip-title-iconless {
     font-weight: bold;
     margin-bottom: 4px;
 }
 
-.toc {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    margin: 0 0 1.4em;
-    padding: 0 12px 10px;
-    max-height: 60vh;
-    overflow: auto;
-    border: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.4));
-    border-radius: 4px;
-    background: var(--vscode-editorWidget-background, var(--vscode-editor-background));
-}
-
-.toc > summary {
-    position: sticky;
-    top: 0;
-    padding: 8px 0 6px;
-    cursor: pointer;
-    font-weight: 600;
-    user-select: none;
-    background: inherit;
-}
-
-.toc ul {
-    margin: 0.2em 0;
-    padding-left: 0.9em;
-    list-style: none;
-}
-
-.toc > .toc-tree > ul {
-    padding-left: 0;
-}
-
-.toc li {
-    margin: 0.1em 0;
-}
-
-.toc a {
-    text-decoration: none;
-}
-
-.toc a::before {
-    content: '\203A';
-    display: inline-block;
-    width: 0.9em;
-    opacity: 0.55;
-}
-
-.toc-section {
-    margin-top: 0.7em;
-    padding-top: 0.5em;
-    border-top: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
-    font-weight: 600;
-    opacity: 0.85;
-}
-
-hr.toc-divider {
-    height: 0.2rem;
-    background: var(--vscode-panel-border, rgba(128, 128, 128, 0.5));
-}
-
-/* Token colours follow VS Code's Dark+ / Light+; the webview marks its theme on body. */
-body {
+.jira-document {
     --hl-comment: #6a9955;
     --hl-keyword: #569cd6;
     --hl-string: #ce9178;
@@ -240,8 +244,8 @@ body {
     --hl-regexp: #d16969;
 }
 
-body.vscode-light,
-body.vscode-high-contrast-light {
+.vscode-light .jira-document,
+.vscode-high-contrast-light .jira-document {
     --hl-comment: #008000;
     --hl-keyword: #0000ff;
     --hl-string: #a31515;
@@ -253,74 +257,94 @@ body.vscode-high-contrast-light {
     --hl-regexp: #811f3f;
 }
 
-.hljs-comment,
-.hljs-quote {
+.jira-document .hljs-comment,
+.jira-document .hljs-quote {
     color: var(--hl-comment);
     font-style: italic;
 }
 
-.hljs-keyword,
-.hljs-literal,
-.hljs-selector-tag,
-.hljs-operator,
-.hljs-doctag {
+.jira-document .hljs-keyword,
+.jira-document .hljs-literal,
+.jira-document .hljs-selector-tag,
+.jira-document .hljs-operator,
+.jira-document .hljs-doctag {
     color: var(--hl-keyword);
 }
 
-.hljs-string,
-.hljs-addition,
-.hljs-selector-attr,
-.hljs-selector-pseudo {
+.jira-document .hljs-string,
+.jira-document .hljs-addition,
+.jira-document .hljs-selector-attr,
+.jira-document .hljs-selector-pseudo {
     color: var(--hl-string);
 }
 
-.hljs-number,
-.hljs-bullet,
-.hljs-symbol {
+.jira-document .hljs-number,
+.jira-document .hljs-bullet,
+.jira-document .hljs-symbol {
     color: var(--hl-number);
 }
 
-.hljs-title,
-.hljs-title.function_,
-.hljs-section,
-.hljs-name {
+.jira-document .hljs-title,
+.jira-document .hljs-title.function_,
+.jira-document .hljs-section,
+.jira-document .hljs-name {
     color: var(--hl-title);
 }
 
-.hljs-type,
-.hljs-title.class_,
-.hljs-built_in,
-.hljs-class .hljs-title,
-.hljs-selector-class {
+.jira-document .hljs-type,
+.jira-document .hljs-title.class_,
+.jira-document .hljs-built_in,
+.jira-document .hljs-class .hljs-title,
+.jira-document .hljs-selector-class {
     color: var(--hl-type);
 }
 
-.hljs-variable,
-.hljs-template-variable,
-.hljs-attr,
-.hljs-attribute,
-.hljs-property,
-.hljs-params,
-.hljs-selector-id {
+.jira-document .hljs-variable,
+.jira-document .hljs-template-variable,
+.jira-document .hljs-attr,
+.jira-document .hljs-attribute,
+.jira-document .hljs-property,
+.jira-document .hljs-params,
+.jira-document .hljs-selector-id {
     color: var(--hl-variable);
 }
 
-.hljs-meta,
-.hljs-meta .hljs-keyword,
-.hljs-subst,
-.hljs-deletion {
+.jira-document .hljs-meta,
+.jira-document .hljs-meta .hljs-keyword,
+.jira-document .hljs-subst,
+.jira-document .hljs-deletion {
     color: var(--hl-meta);
 }
 
-.hljs-regexp,
-.hljs-link {
+.jira-document .hljs-regexp,
+.jira-document .hljs-link {
     color: var(--hl-regexp);
 }
 
-.hljs-emphasis {
+.jira-document .hljs-emphasis {
     font-style: italic;
 }
 
-.hljs-strong {
+.jira-document .hljs-strong {
     font-weight: bold;
 }
+
+.jira-document h1 { font-size: 2em; margin-top: 0; }
+
+.jira-document h2 { font-size: 1.5em; }
+
+.jira-document h3 { font-size: 1.25em; }
+
+.jira-document h4 { font-size: 1em; }
+
+.jira-document h5 { font-size: .875em; }
+
+.jira-document h6 { font-size: .85em; }
+
+.jira-document p { margin: 0 0 16px; }
+
+.jira-document ul,
+.jira-document ol { margin-top: 0; margin-bottom: .7em; }
+
+.jira-document sub,
+.jira-document sup { line-height: 0; }

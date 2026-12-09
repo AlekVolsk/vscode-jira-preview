@@ -2,7 +2,7 @@
     "name": "jira-preview",
     "displayName": "Jira Markup Preview",
     "description": "Preview and format Jira wiki markup (.jira) locally, with images and attachments. No Jira access required.",
-    "version": "1.1.3",
+    "version": "1.2.0",
     "publisher": "AlekVolsk",
     "author": "AlekVolsk",
     "license": "BSD-3-Clause",
@@ -42,8 +42,14 @@
     },
     "contributes": {
         "configuration": {
-            "title": "Jira Markup",
+            "title": "Jira Markup Preview",
             "properties": {
+                "jiraPreview.typographyStylesheet": {
+                    "type": "string",
+                    "default": "",
+                    "scope": "resource",
+                    "description": "Local CSS file replacing document typography. Absolute path in the extension host (WSL: Linux path), or relative to the workspace folder; without a workspace, relative to the Jira file. Empty or unavailable: built-in typography. Contents navigation and image layout remain built-in. Scope custom selectors to .jira-document. Reopen the preview after changing the stylesheet."
+                },
                 "jiraFormat.blankLines": {
                     "type": "string",
                     "enum": [

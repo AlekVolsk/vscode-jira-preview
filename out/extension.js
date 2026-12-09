@@ -6,6 +6,8 @@ exports.deactivate = deactivate;
 
 const vscode = require('vscode');
 const path = require('path');
+const { randomBytes } = require('node:crypto');
+const { PreviewStyles } = require('./preview-styles');
 const { parseMarkup } = require('./parser');
 const { formatJira, isInsideVerbatim } = require('./formatter');
 
@@ -66,6 +68,8 @@ const rangeFormattingProvider = {
  */
 function resourceRoots(context, docUri) {
     const roots = [vscode.Uri.file(path.dirname(docUri.fsPath)), context.extensionUri];
+    const custom = PreviewStyles.customUri(docUri);
+    if (custom) { roots.push(vscode.Uri.file(path.dirname(custom.fsPath))); }
     const ws = vscode.workspace.getWorkspaceFolder(docUri);
     if (ws) {
         roots.push(ws.uri);
@@ -77,12 +81,22 @@ function resourceRoots(context, docUri) {
  * @param {vscode.Webview} webview
  * @param {vscode.ExtensionContext} context
  * @param {vscode.TextDocument} document
+ * @param {number} [zoom]
  * @returns {string}
  */
-function renderHtml(webview, context, document) {
-    const body = parseMarkup(document.uri, document.getText(), webview);
-    const cssUri = webview.asWebviewUri(vscode.Uri.joinPath(context.extensionUri, 'media', 'jira.css'));
+function renderHtml(webview, context, document, zoom = 1) {
+    const parsed = parseMarkup(document.uri, document.getText(), webview);
+    const navigationEnd = parsed.startsWith('<details class="toc"') ? parsed.indexOf('</details>') + 10 : 0;
+    const body = parsed.slice(0, navigationEnd)
+        + `<main class="jira-document">${parsed.slice(navigationEnd)}</main>`;
+    const custom = PreviewStyles.customUri(document.uri);
+    const cssUri = webview.asWebviewUri(custom || vscode.Uri.joinPath(context.extensionUri, 'media', 'jira.css'));
+    const navigationUri = webview.asWebviewUri(vscode.Uri.joinPath(context.extensionUri, 'media', 'navigation.css'));
+    const layoutUri = webview.asWebviewUri(vscode.Uri.joinPath(context.extensionUri, 'media', 'layout.css'));
+    const scriptUri = webview.asWebviewUri(vscode.Uri.joinPath(context.extensionUri, 'media', 'zoom.js'));
+    const nonce = randomBytes(16).toString('hex');
     const csp = [
+        `script-src 'nonce-${nonce}'`,
         "default-src 'none'",
         `img-src ${webview.cspSource} https: data:`,
         `style-src ${webview.cspSource} 'unsafe-inline'`,
@@ -96,10 +110,13 @@ function renderHtml(webview, context, document) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="${csp}">
     <link rel="stylesheet" href="${cssUri}">
+    <link rel="stylesheet" href="${navigationUri}">
+    <link rel="stylesheet" href="${layoutUri}">
     <title>${title}</title>
 </head>
-<body>
+<body data-zoom="${zoom}" style="${PreviewStyles.typographyVariables(document.uri)}">
 ${body}
+<script nonce="${nonce}" src="${scriptUri}"></script>
 </body>
 </html>`;
 }
@@ -111,6 +128,8 @@ ${body}
 function activate(context) {
     /** @type {Map<string, vscode.WebviewPanel>} */
     const panels = new Map();
+    /** @type {Map<string, number>} */
+    const zooms = new Map();
 
     /**
      * @param {vscode.ViewColumn} column
@@ -134,14 +153,23 @@ function activate(context) {
                 column,
                 {
                     enableCommandUris: true,
+                    enableScripts: true,
                     retainContextWhenHidden: true,
                     localResourceRoots: resourceRoots(context, document.uri),
                 }
             );
             panels.set(key, panel);
-            panel.onDidDispose(() => panels.delete(key), null, context.subscriptions);
+            panel.onDidDispose(() => {
+                panels.delete(key);
+                zooms.delete(key);
+            }, null, context.subscriptions);
+            panel.webview.onDidReceiveMessage((message) => {
+                if (message?.type !== 'zoom' || typeof message.value !== 'number'
+                    || !Number.isFinite(message.value) || message.value < 0.5 || message.value > 3) { return; }
+                zooms.set(key, message.value);
+            }, null, context.subscriptions);
         }
-        panel.webview.html = renderHtml(panel.webview, context, document);
+        panel.webview.html = renderHtml(panel.webview, context, document, zooms.get(key));
     }
 
     context.subscriptions.push(
@@ -158,11 +186,21 @@ function activate(context) {
         vscode.languages.registerDocumentRangeFormattingEditProvider('jira', rangeFormattingProvider)
     );
 
+    context.subscriptions.push(vscode.workspace.onDidChangeConfiguration((event) => {
+        if (!event.affectsConfiguration('jiraPreview') && !event.affectsConfiguration('markdown.preview')) { return; }
+        for (const [key, panel] of panels) {
+            const document = vscode.workspace.textDocuments.find((item) => item.uri.toString() === key);
+            if (!document) { continue; }
+            panel.webview.options = { ...panel.webview.options, localResourceRoots: resourceRoots(context, document.uri) };
+            panel.webview.html = renderHtml(panel.webview, context, document, zooms.get(key));
+        }
+    }));
+
     context.subscriptions.push(
         vscode.workspace.onDidChangeTextDocument((e) => {
             const panel = panels.get(e.document.uri.toString());
             if (panel) {
-                panel.webview.html = renderHtml(panel.webview, context, e.document);
+                panel.webview.html = renderHtml(panel.webview, context, e.document, zooms.get(e.document.uri.toString()));
             }
         })
     );

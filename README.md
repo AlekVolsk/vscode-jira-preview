@@ -21,14 +21,16 @@ Or in VS Code: **Extensions** panel → `...` menu → **Install from VSIX…**.
 - Inline monospace `{{ }}` is left alone: brackets, pipes and exclamation marks inside it stay literal.
 - A collapsible **Contents** block at the top: headings as a nested tree, each entry an in-document anchor, followed by the attachments and links the file holds (each section appears only when there is something in it).
 - Live preview updates as you edit the source.
-- Font size follows the editor setting (`editor.fontSize`); styles adapt to the VS Code light/dark theme.
+- Ctrl+mouse wheel over the document changes its zoom (50–300%); Ctrl+0 resets to 100%. Contents stays unchanged. Zoom survives source updates in the same preview and resets when that preview closes; it is not saved in settings.
+- Document typography follows `markdown.preview.fontFamily`, `markdown.preview.fontSize`, and `markdown.preview.lineHeight`; styles adapt to the VS Code light/dark theme. Images stay on their own line and never exceed the content width.
+- Set `jiraPreview.typographyStylesheet` to a local CSS file to replace document typography. Use an absolute extension-host path (a Linux path in WSL) or a path relative to the workspace folder; without a workspace, paths are relative to the Jira file. Scope selectors to `.jira-document`. Contents navigation and image layout use separate built-in styles. An empty or unavailable file uses the default typography. Reopen the preview after editing the CSS file.
 - **Format Document** (`Shift+Alt+F`), Format Selection, format on save and format on paste — see below.
 
 ## Syntax highlighting
 
 `.jira` files are highlighted in the editor: headings, emphasis in both its bare and braced forms, monospace, lists, tables, links, attachments, images, macros and escapes. The body of a `{code}` block stays unhighlighted as raw text, and when the fence names a language VS Code ships a grammar for — `sql`, `java`, `javascript`, `json`, `php`, `python`, `xml`, `html`, `css`, `bash`, `yaml`, `go`, `ruby`, `c`, `cpp`, `groovy`, `scala` — the body is highlighted as that language.
 
-The preview colours those blocks too, from the same list of languages. It carries no script — the Content-Security-Policy admits none — so the colouring is done in the extension and reaches the webview as finished markup, and the palette follows the editor's light or dark theme.
+The preview colours those blocks too, from the same list of languages. Colouring is done in the extension and reaches the webview as finished markup; the palette follows the editor's light or dark theme. The Content-Security-Policy permits only the local document zoom script through a nonce.
 
 ## Formatting
 
